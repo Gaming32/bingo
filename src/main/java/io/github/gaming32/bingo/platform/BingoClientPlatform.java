@@ -55,7 +55,7 @@ public final class BingoClientPlatform {
 
         modEventBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(
             Identifiers.bingo("hud"),
-            (graphics, deltaTracker) -> BingoClient.renderBoardOnHud(Minecraft.getInstance(), graphics)
+            graphics -> BingoClient.renderBoardOnHud(Minecraft.getInstance(), graphics)
         ));
 
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, (minecraft, screen) -> new BingoConfigScreen(screen));

@@ -21,7 +21,7 @@ public final class RegistryValue<T> {
     }
 
     public ResourceKey<T> key() {
-        return holder.getKey();
+        return holder.key();
     }
 
     public Holder<T> asHolder() {
