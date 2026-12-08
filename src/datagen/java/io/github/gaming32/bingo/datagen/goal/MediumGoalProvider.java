@@ -65,6 +65,7 @@ import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.triggers.ItemDurabilityTrigger;
 import net.minecraft.advancements.triggers.ItemUsedOnLocationTrigger;
 import net.minecraft.advancements.triggers.KilledTrigger;
+import net.minecraft.advancements.triggers.PlayerHurtEntityTrigger;
 import net.minecraft.advancements.triggers.PlayerInteractTrigger;
 import net.minecraft.advancements.triggers.PlayerTrigger;
 import net.minecraft.advancements.triggers.RecipeCraftedTrigger;
@@ -1023,6 +1024,26 @@ public class MediumGoalProvider extends DifficultyGoalProvider {
             .tags(BingoTags.ACTION, BingoTags.OVERWORLD, BingoTags.RARE_BIOME)
             .name("launched_by_geyser")
             .icon(context, Items.POTENT_SULFUR));
+
+        addGoal(obtainSomeItemsFromTag(POLISHED_BLOCKS, BingoItemTags.POLISHED, "bingo.goal.polished_blocks", 4, 5)
+            .tooltip("polished_blocks")
+            .antisynergy("polished_blocks"));
+        addGoal(GoalBuilder.of(HIT_MOB_WITH_ICE_BALL)
+            .criterion(context, "hit", PlayerHurtEntityTrigger.TriggerInstance.playerHurtEntityWithDamage(
+                DamagePredicate.Builder.damageInstance().type(DamageSourcePredicate.Builder.damageType()
+                    .tag(TagPredicate.is(damageTypes, DamageTypeTags.IS_PROJECTILE))
+                    .direct(EntityPredicate.Builder.entity().of(entityTypes, EntityTypes.ICE_BALL))
+                )
+            ))
+            .tags(BingoTags.ACTION, BingoTags.COMBAT, BingoTags.RARE_BIOME, BingoTags.OVERWORLD)
+            .name(Component.translatable("bingo.goal.hit_mob_with_ice_ball", Component.translatable(Items.ICE_BALL.getDescriptionId())))
+            .icon(context, Items.ICE_BALL));
+        addGoal(obtainItemGoal(PACKED_ICE_BRICKS, items, Items.PACKED_ICE_BRICKS)
+            .antisynergy("packed_ice_blocks")
+            .tags(BingoTags.RARE_BIOME, BingoTags.OVERWORLD));
+        addGoal(obtainItemGoal(CHISELED_PACKED_ICE, items, Items.CHISELED_PACKED_ICE)
+            .antisynergy("packed_ice_blocks")
+            .tags(BingoTags.RARE_BIOME, BingoTags.OVERWORLD));
     }
 
     @SafeVarargs

@@ -110,6 +110,7 @@
   "bingo.goal.enchanted_golden_sword": "Enchanted Golden Sword",
   "bingo.goal.ender_eye.hard.tooltip": "How good is your luck?",
   "bingo.goal.extinguish_campfire": "Extinguish a campfire with a shovel",
+  "bingo.goal.fall_through_brittle_ice": "Fall through %s",
   "bingo.goal.feed_golden_dandelion": "Prevent a baby mob from growing up",
   "bingo.goal.feed_golden_dandelion.tooltip": "Feed a baby mob a golden dandelion",
   "bingo.goal.feed_panda_cake": "Feed a %s a %s",
@@ -154,6 +155,7 @@
   "bingo.goal.hang_mob.tooltip": "Suspend a mob in mid air using Fences and a Lead.",
   "bingo.goal.hang_painting": "Hang up a Painting",
   "bingo.goal.hatch_chicken": "Hatch a Chicken from an Egg",
+  "bingo.goal.hit_mob_with_ice_ball": "Hit a mob with an %s",
   "bingo.goal.huge_fungus_in_overworld": "Grow a Huge Nether Fungus in the Overworld",
   "bingo.goal.ice_on_magma": "Ice Block on top of a Magma Block",
   "bingo.goal.item_with_pattern": "%s with %s pattern",
@@ -185,6 +187,8 @@
   "bingo.goal.milk_mooshroom": "Milk a Mooshroom",
   "bingo.goal.nametag_enderman": "Nametag an Enderman",
   "bingo.goal.nausea": "Become Nauseous",
+  "bingo.goal.polished_blocks": "Polish %s different blocks",
+  "bingo.goal.polished_blocks.tooltip": "Stairs, slabs, and so on don't count",
   "bingo.goal.ride_strider_in_overworld": "Ride a %s in the Overworld",
   "bingo.goal.some_nautilus_armor": "%s Different Nautilus Armor",
   "bingo.goal.never_craft_sticks": "Never Craft Sticks",
@@ -384,6 +388,7 @@
   "bingo.spectator.team_selection.prompt": "Select a Bingo board to view",
 
   "tag.item.bingo.fish_buckets": "Fish Buckets",
+  "tag.item.bingo.polished": "Polished Blocks",
 
   "bingo.placement.1": "first",
   "bingo.placement.2": "second",

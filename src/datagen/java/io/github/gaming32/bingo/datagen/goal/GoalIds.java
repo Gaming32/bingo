@@ -135,6 +135,7 @@ public final class GoalIds {
         public static final Identifier EGG = id("egg");
         public static final Identifier EMERALD = id("emerald");
         public static final Identifier ENDER_PEARL = id("ender_pearl");
+        public static final Identifier FALL_THROUGH_BRITTLE_ICE = id("fall_through_brittle_ice");
         public static final Identifier FEATHER = id("feather");
         public static final Identifier FEED_GOLDEN_DANDELION = id("feed_golden_dandelion");
         public static final Identifier FERMENTED_SPIDER_EYE = id("fermented_spider_eye");
@@ -187,6 +188,7 @@ public final class GoalIds {
         public static final Identifier PAPER = id("paper");
         public static final Identifier PISTON = id("piston");
         public static final Identifier PLACE_FISH_IN_NETHER = id("place_fish_in_nether");
+        public static final Identifier POLISHED_BLOCKS = id("polished_blocks");
         public static final Identifier PORKCHOPS_IN_SOUL_CAMPFIRE = id("porkchops_in_soul_campfire");
         public static final Identifier POTTERY_SHERD = id("pottery_sherd");
         public static final Identifier PUFFERFISH = id("pufferfish");
@@ -205,6 +207,7 @@ public final class GoalIds {
         public static final Identifier SLEEP_IN_NETHER = id("sleep_in_nether");
         public static final Identifier SLEEP_IN_STRAW_BED = id("sleep_in_straw_bed");
         public static final Identifier SLEEP_IN_VILLAGER_BED = id("sleep_in_villager_bed");
+        public static final Identifier SNOW_BRICKS = id("snow_bricks");
         public static final Identifier SOUL_LANTERN = id("soul_lantern");
         public static final Identifier SOUL_SAND = id("soul_sand");
         public static final Identifier SOUL_SOIL = id("soul_soil");
@@ -248,6 +251,7 @@ public final class GoalIds {
         public static final Identifier BREAK_DIAMOND_SWORD = id("break_diamond_sword");
         public static final Identifier BREED_MOBS = id("breed_mobs");
         public static final Identifier BROWN_WOOL = id("brown_wool");
+        public static final Identifier CHISELED_PACKED_ICE = id("chiseled_packed_ice");
         public static final Identifier CINNABAR = id("cinnabar");
         public static final Identifier CONCRETE = id("concrete");
         public static final Identifier CREATE_COPPER_GOLEM = id("create_copper_golem");
@@ -284,6 +288,7 @@ public final class GoalIds {
         public static final Identifier GUNPOWDER = id("gunpowder");
         public static final Identifier HANG_MOB = id("hang_mob");
         public static final Identifier HEART_OF_THE_SEA = id("heart_of_the_sea");
+        public static final Identifier HIT_MOB_WITH_ICE_BALL = id("hit_mob_with_ice_ball");
         public static final Identifier HONEYCOMB_BLOCK = id("honeycomb_block");
         public static final Identifier HONEY_BLOCK = id("honey_block");
         public static final Identifier INK_SAC = id("ink_sac");
@@ -312,8 +317,10 @@ public final class GoalIds {
         public static final Identifier OBSIDIAN = id("obsidian");
         public static final Identifier OMINOUS_BANNER = id("ominous_banner");
         public static final Identifier ONE_BY_ONE_HOLE = id("one_by_one_hole");
+        public static final Identifier PACKED_ICE_BRICKS = id("packed_ice_bricks");
         public static final Identifier PHANTOM_MEMBRANE = id("phantom_membrane");
         public static final Identifier PILLAGER_CROSSBOW = id("pillager_crossbow");
+        public static final Identifier POLISHED_BLOCKS = id("polished_blocks");
         public static final Identifier POTTED_CACTUS = id("potted_cactus");
         public static final Identifier PRISMARINE_CRYSTALS = id("prismarine_crystals");
         public static final Identifier QUARTZ_BLOCK = id("quartz_block");
@@ -356,6 +363,7 @@ public final class GoalIds {
         public static final Identifier CROSSBOW_DIFFERENT_MOBS = id("crossbow_different_mobs");
         public static final Identifier FROGLIGHT = id("froglight");
         public static final Identifier KILL_WARDEN = id("kill_warden");
+        public static final Identifier POLISHED_BLOCKS = id("polished_blocks");
         public static final Identifier RIDE_STRIDER_IN_OVERWORLD = id("ride_strider_in_overworld");
         public static final Identifier STATUS_EFFECTS = id("status_effects");
         public static final Identifier TAME_WOLF_VARIANTS = id("tame_wolf_variants");
@@ -479,6 +487,7 @@ public final class GoalIds {
         public static final Identifier ORES = id("ores");
         public static final Identifier PANDA_SLIME_BALL = id("panda_slime_ball");
         public static final Identifier PARTY_PARROTS = id("party_parrots");
+        public static final Identifier POLISHED_BLOCKS = id("polished_blocks");
         public static final Identifier SHULKER_IN_OVERWORLD = id("shulker_in_overworld");
         public static final Identifier SLEEP_IN_MANSION = id("sleep_in_mansion");
         public static final Identifier STATUS_EFFECTS = id("status_effects");

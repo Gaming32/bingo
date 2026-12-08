@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -48,6 +49,55 @@ import static io.github.gaming32.bingo.gametest.BingoClientGameTest.*;
 // Player is at 0, 0, facing south (towards +Z)
 @SuppressWarnings("UnstableApiUsage")
 final class EasyGoalTests {
+    @TestGoal
+    private static void testFallThroughBrittleIce(ClientGameTestContext context, TestSingleplayerContext singleplayerContext) {
+        testGoal(context, singleplayerContext, GoalIds.Easy.FALL_THROUGH_BRITTLE_ICE, () -> {
+            setBlock(singleplayerContext, new BlockPos(0, GRASS_Y - 1, 0), Blocks.AIR);
+            setBlock(singleplayerContext, new BlockPos(0, GRASS_Y, 0), Blocks.BRITTLE_ICE);
+            // The ice cracks at most once every 24 ticks, and breaks on the fourth crack
+            waitForGameEnd(singleplayerContext, 400);
+        });
+    }
+
+    @TestGoal
+    private static void testBrittleIceBrokenUnderMob(ClientGameTestContext context, TestSingleplayerContext singleplayerContext) {
+        testGoal(context, singleplayerContext, GoalIds.Easy.FALL_THROUGH_BRITTLE_ICE, false, () -> {
+            BlockPos icePos = new BlockPos(0, GRASS_Y, 2);
+            setBlock(singleplayerContext, icePos, Blocks.BRITTLE_ICE);
+            // Keep the pig on the ice
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                fill(singleplayerContext, icePos.above().relative(direction), icePos.above(2).relative(direction), Blocks.GLASS);
+            }
+            summon(singleplayerContext, EntityTypes.PIG, icePos.above());
+            singleplayerContext.getServer().waitFor(_ -> singleplayerContext.getConnection().getServerLevel().getBlockState(icePos).isAir(), 400);
+        });
+    }
+
+    @TestGoal
+    private static void testPolishedBlocks(ClientGameTestContext context, TestSingleplayerContext singleplayerContext) {
+        testGoal(context, singleplayerContext, GoalIds.Easy.POLISHED_BLOCKS, () -> {
+            for (Item item : List.of(Items.POLISHED_ANDESITE, Items.POLISHED_BLACKSTONE_BRICKS, Items.POLISHED_CALCITE_BRICKS).subList(0, getGoalNameIntArg(singleplayerContext, 0))) {
+                give(singleplayerContext, item);
+            }
+        });
+    }
+
+    @TestGoal
+    private static void testPolishedBlocksNotEnough(ClientGameTestContext context, TestSingleplayerContext singleplayerContext) {
+        testGoal(context, singleplayerContext, GoalIds.Easy.POLISHED_BLOCKS, false, () -> {
+            for (Item item : List.of(Items.POLISHED_ANDESITE, Items.POLISHED_BLACKSTONE_BRICKS).subList(0, getGoalNameIntArg(singleplayerContext, 0) - 1)) {
+                give(singleplayerContext, item);
+            }
+            // None of these count
+            for (Item item : List.of(
+                Items.POLISHED_ANDESITE_STAIRS, Items.POLISHED_DIORITE_SLAB, Items.POLISHED_DEEPSLATE_WALL,
+                Items.POLISHED_BLACKSTONE_BUTTON, Items.POLISHED_BLACKSTONE_PRESSURE_PLATE, Items.CHISELED_POLISHED_BLACKSTONE
+            )) {
+                give(singleplayerContext, item);
+            }
+        });
+    }
+
     @TestGoal(dimension = TestDimension.THE_NETHER)
     private static void testGrowTreeInNether(ClientGameTestContext context, TestSingleplayerContext singleplayerContext) {
         testGoal(context, singleplayerContext, GoalIds.Easy.GROW_TREE_IN_NETHER, () -> {

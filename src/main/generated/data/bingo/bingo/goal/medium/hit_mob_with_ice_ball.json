@@ -1,0 +1,49 @@
+{
+  "criteria": {
+    "hit": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "direct_entity": {
+              "minecraft:entity_type": "minecraft:ice_ball"
+            },
+            "tags": [
+              {
+                "expected": true,
+                "id": "#minecraft:is_projectile"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:player_hurt_entity"
+    }
+  },
+  "difficulty": "bingo:medium",
+  "icon": {
+    "type": "bingo:item",
+    "item": {
+      "count": 1,
+      "id": "minecraft:ice_ball"
+    }
+  },
+  "name": {
+    "translate": "bingo.goal.hit_mob_with_ice_ball",
+    "with": [
+      {
+        "translate": "item.minecraft.ice_ball"
+      }
+    ]
+  },
+  "requirements": [
+    [
+      "hit"
+    ]
+  ],
+  "tags": [
+    "bingo:action",
+    "bingo:combat",
+    "bingo:rare_biome",
+    "bingo:overworld"
+  ]
+}

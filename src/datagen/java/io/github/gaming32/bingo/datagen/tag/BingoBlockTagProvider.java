@@ -39,11 +39,24 @@ public class BingoBlockTagProvider extends FabricTagsProvider.BlockTagsProvider 
             BlockItemIds.NETHERITE_BLOCK.block()
         );
 
+        var polished = builder(BingoBlockTags.POLISHED);
         var torches = builder(BingoBlockTags.TORCHES);
 
         arg.lookupOrThrow(Registries.BLOCK).listElements().forEach(block -> {
             if (block.value() instanceof BaseTorchBlock) {
                 torches.add(block.key());
+            }
+
+            // Stairs, slabs, walls, buttons, and pressure plates don't count, but bricks do
+            String path = block.key().identifier().getPath();
+            if (path.startsWith("polished_")
+                && !path.endsWith("_stairs")
+                && !path.endsWith("_slab")
+                && !path.endsWith("_wall")
+                && !path.endsWith("_button")
+                && !path.endsWith("_pressure_plate")
+            ) {
+                polished.add(block.key());
             }
         });
     }

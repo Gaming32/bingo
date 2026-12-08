@@ -386,6 +386,9 @@ public class VeryHardGoalProvider extends DifficultyGoalProvider {
             .tooltip("duplicate_allay")
             .icon(context, EntityIcon.ofSpawnEgg(EntityTypes.ALLAY, 2))
             .tags(BingoTags.ACTION, BingoTags.OVERWORLD));
+        addGoal(obtainSomeItemsFromTag(POLISHED_BLOCKS, BingoItemTags.POLISHED, "bingo.goal.polished_blocks", 9, 10)
+            .tooltip("polished_blocks")
+            .antisynergy("polished_blocks"));
     }
 
     @SuppressWarnings("deprecation")

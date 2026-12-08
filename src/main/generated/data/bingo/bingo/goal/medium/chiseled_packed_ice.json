@@ -1,0 +1,43 @@
+{
+  "antisynergy": [
+    "chiseled_packed_ice",
+    "packed_ice_blocks"
+  ],
+  "criteria": {
+    "obtain": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chiseled_packed_ice"
+          }
+        ]
+      },
+      "trigger": "bingo:total_count_inventory_changed"
+    }
+  },
+  "difficulty": "bingo:medium",
+  "icon": {
+    "type": "bingo:item",
+    "item": {
+      "count": 1,
+      "id": "minecraft:chiseled_packed_ice"
+    }
+  },
+  "name": {
+    "translate": "block.minecraft.chiseled_packed_ice"
+  },
+  "progress": {
+    "type": "bingo:criterion",
+    "criterion": "obtain"
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ],
+  "tags": [
+    "bingo:item",
+    "bingo:rare_biome",
+    "bingo:overworld"
+  ]
+}

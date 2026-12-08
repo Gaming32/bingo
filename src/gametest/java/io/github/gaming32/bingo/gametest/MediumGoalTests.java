@@ -52,6 +52,32 @@ import static io.github.gaming32.bingo.gametest.BingoClientGameTest.*;
 @SuppressWarnings("UnstableApiUsage")
 final class MediumGoalTests {
     @TestGoal
+    private static void testHitMobWithIceBall(ClientGameTestContext context, TestSingleplayerContext singleplayerContext) {
+        testGoal(context, singleplayerContext, GoalIds.Medium.HIT_MOB_WITH_ICE_BALL, () -> {
+            throwAtPig(context, singleplayerContext, Items.ICE_BALL);
+            waitForGameEnd(singleplayerContext, 40);
+        });
+    }
+
+    @TestGoal
+    private static void testHitMobWithSnowball(ClientGameTestContext context, TestSingleplayerContext singleplayerContext) {
+        testGoal(context, singleplayerContext, GoalIds.Medium.HIT_MOB_WITH_ICE_BALL, false, () -> {
+            throwAtPig(context, singleplayerContext, Items.SNOWBALL);
+            context.waitTicks(20);
+        });
+    }
+
+    private static void throwAtPig(ClientGameTestContext context, TestSingleplayerContext singleplayerContext, Item item) {
+        Pig pig = summon(singleplayerContext, EntityTypes.PIG, new BlockPos(0, PLAYER_Y, 3));
+        singleplayerContext.getServer().runOnServer(_ -> pig.setNoAi(true));
+        give(singleplayerContext, item);
+        rotate(singleplayerContext, 0, 15);
+        singleplayerContext.getConnection().waitForClientboundPackets();
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+        singleplayerContext.getConnection().waitForServerboundPackets();
+    }
+
+    @TestGoal
     private static void testLaunchedByGeyser(ClientGameTestContext context, TestSingleplayerContext singleplayerContext) {
         testGoal(context, singleplayerContext, GoalIds.Medium.LAUNCHED_BY_GEYSER, () -> {
             teleport(singleplayerContext, new BlockPos(0, PLAYER_Y + 3, 0));
