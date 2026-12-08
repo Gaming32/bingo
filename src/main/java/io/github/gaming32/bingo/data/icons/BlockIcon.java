@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.gaming32.bingo.util.BingoCodecs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -22,7 +21,7 @@ public record BlockIcon(BlockState block, ItemStackTemplate item) implements Goa
         ).apply(instance, BlockIcon::ofFallbackItem)
     );
     public static final StreamCodec<RegistryFriendlyByteBuf, BlockIcon> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), BlockIcon::block,
+        Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, BlockIcon::block,
         ItemStackTemplate.STREAM_CODEC, BlockIcon::item,
         BlockIcon::new
     );

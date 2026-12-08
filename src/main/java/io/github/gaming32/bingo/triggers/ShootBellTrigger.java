@@ -82,7 +82,7 @@ public class ShootBellTrigger extends SimpleCriterionTrigger<ShootBellTrigger.Tr
         @Override
         public void validate(ValidationContextSource validator) {
             SimpleInstance.super.validate(validator);
-            bell.ifPresent(p -> Validatable.validateHolder(validator.context(LootContextParamSets.ADVANCEMENT_LOCATION), "location", p));
+            bell.ifPresent(p -> Validatable.validateHolder(validator.context(LootContextParamSets.ADVANCEMENT_LOCATION), "bell", p));
             projectile.ifPresent(p -> Validatable.validateHolder(validator.context(LootContextParamSets.ADVANCEMENT_ENTITY), "projectile", p));
         }
     }

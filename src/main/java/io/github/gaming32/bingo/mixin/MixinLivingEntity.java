@@ -56,9 +56,9 @@ public abstract class MixinLivingEntity extends Entity implements LivingEntityEx
         }
     }
 
-    @ModifyExpressionValue(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F"))
-    private float captureBlocked(float blockedDamage, @Share("blocked") LocalBooleanRef blocked) {
-        blocked.set(blockedDamage > 0);
+    @ModifyExpressionValue(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;"))
+    private Optional<Float> captureBlocked(Optional<Float> blockedDamage, @Share("blocked") LocalBooleanRef blocked) {
+        blocked.set(blockedDamage.isPresent());
         return blockedDamage;
     }
 

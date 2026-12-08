@@ -3,8 +3,8 @@ package io.github.gaming32.bingo.client.icons;
 import io.github.gaming32.bingo.data.icons.EffectIcon;
 import io.github.gaming32.bingo.util.Identifiers;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 public class EffectIconRenderer implements IconRenderer<EffectIcon> {
@@ -13,7 +13,7 @@ public class EffectIconRenderer implements IconRenderer<EffectIcon> {
     @Override
     public void render(EffectIcon icon, GuiGraphicsExtractor graphics, int x, int y) {
         Identifier sprite = Hud.getMobEffectSprite(icon.effect());
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EFFECT_BACKGROUND_SPRITE, x, y, 16, 16);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x + 2, y + 2, 12, 12);
+        graphics.blitSprite(GuiPipeline.TEXTURED, EFFECT_BACKGROUND_SPRITE, x, y, 16, 16);
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x + 2, y + 2, 12, 12);
     }
 }

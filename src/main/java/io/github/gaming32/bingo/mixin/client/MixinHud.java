@@ -3,7 +3,6 @@ package io.github.gaming32.bingo.mixin.client;
 import io.github.gaming32.bingo.client.BingoClient;
 import io.github.gaming32.bingo.client.BoardScreen;
 import io.github.gaming32.bingo.client.config.BoardCorner;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -20,7 +19,7 @@ public class MixinHud {
     @Shadow @Final private Minecraft minecraft;
 
     @Inject(method = "extractEffects", at = @At("HEAD"))
-    private void moveEffectsPre(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void moveEffectsPre(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (bingo$effectsNeedMoving()) {
             final float scale = BingoClient.CONFIG.getBoardScale();
             graphics.pose().pushMatrix();
@@ -32,7 +31,7 @@ public class MixinHud {
     }
 
     @Inject(method = "extractEffects", at = @At("RETURN"))
-    private void moveEffectsPost(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void moveEffectsPost(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (bingo$effectsNeedMoving()) {
             graphics.pose().popMatrix();
         }

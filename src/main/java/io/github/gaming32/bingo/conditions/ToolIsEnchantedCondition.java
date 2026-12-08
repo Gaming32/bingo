@@ -8,12 +8,13 @@ import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Set;
 
-public record ToolIsEnchantedCondition(boolean nonCurse) implements LootItemCondition {
+public record ToolIsEnchantedCondition(boolean nonCurse) implements LootItemCondition.ContextUser {
     public static final MapCodec<ToolIsEnchantedCondition> CODEC = Codec.BOOL
         .optionalFieldOf("non_curse", false)
         .xmap(ToolIsEnchantedCondition::new, ToolIsEnchantedCondition::nonCurse);
@@ -44,7 +45,11 @@ public record ToolIsEnchantedCondition(boolean nonCurse) implements LootItemCond
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams() {
         return Set.of(LootContextParams.TOOL);
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 }

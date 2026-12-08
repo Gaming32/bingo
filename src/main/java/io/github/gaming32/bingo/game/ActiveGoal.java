@@ -13,7 +13,6 @@ import io.github.gaming32.bingo.util.BingoCodecs;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.codec.RegistryFixedCodec;
@@ -107,17 +106,17 @@ public record ActiveGoal(
         return result;
     }
 
-    public void validateAndLog(HolderGetter.Provider lootData) {
+    public void validateAndLog() {
         final var collector = new ProblemReporter.Collector();
-        validate(collector, lootData);
-        if (!collector.isEmpty()) {
+        validate(collector);
+        if (collector.hasAnyProblems()) {
             Bingo.LOGGER.warn("Found validation problems in goal {}:\n{}", id, collector.getReport());
         }
     }
 
-    private void validate(ProblemReporter reporter, HolderGetter.Provider lootData) {
+    private void validate(ProblemReporter reporter) {
         criteria.forEach((key, criterion) -> {
-            final ValidationContextSource validator = new ValidationContextSource(reporter.forChild(new ProblemReporter.FieldPathElement(key)), lootData);
+            final ValidationContextSource validator = new ValidationContextSource(reporter.forChild(new ProblemReporter.FieldPathElement(key)));
             criterion.triggerInstance().validate(validator);
         });
     }

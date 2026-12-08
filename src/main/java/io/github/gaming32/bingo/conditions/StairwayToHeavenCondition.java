@@ -15,12 +15,13 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Set;
 
-public enum StairwayToHeavenCondition implements LootItemCondition {
+public enum StairwayToHeavenCondition implements LootItemCondition.ContextUser {
     INSTANCE;
 
     public static final MapCodec<StairwayToHeavenCondition> CODEC = MapCodec.unit(INSTANCE);
@@ -78,7 +79,11 @@ public enum StairwayToHeavenCondition implements LootItemCondition {
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams() {
         return Set.of(LootContextParams.THIS_ENTITY);
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 }

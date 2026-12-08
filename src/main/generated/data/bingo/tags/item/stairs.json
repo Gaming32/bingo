@@ -1,5 +1,8 @@
 {
   "values": [
+    "minecraft:calcite_stairs",
+    "minecraft:polished_calcite_stairs",
+    "minecraft:polished_calcite_brick_stairs",
     "minecraft:tuff_stairs",
     "minecraft:polished_tuff_stairs",
     "minecraft:tuff_brick_stairs",
@@ -35,6 +38,7 @@
     "minecraft:black_wool_stairs",
     "minecraft:purpur_stairs",
     "minecraft:cobblestone_stairs",
+    "minecraft:snow_brick_stairs",
     "minecraft:resin_brick_stairs",
     "minecraft:brick_stairs",
     "minecraft:stone_brick_stairs",
@@ -56,6 +60,7 @@
     "minecraft:crimson_stairs",
     "minecraft:warped_stairs",
     "minecraft:quartz_stairs",
+    "minecraft:packed_ice_brick_stairs",
     "minecraft:prismarine_stairs",
     "minecraft:prismarine_brick_stairs",
     "minecraft:dark_prismarine_stairs",

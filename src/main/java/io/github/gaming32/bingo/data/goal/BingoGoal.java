@@ -184,9 +184,9 @@ public class BingoGoal {
         return result;
     }
 
-    public void validateParsedCriteria(ProblemReporter reporter, HolderGetter.Provider lootData) {
+    public void validateParsedCriteria(ProblemReporter reporter) {
         criteria.forEach((key, criterionOrSub) -> criterionOrSub.ifParsed(criterion -> {
-            final ValidationContextSource validator = new ValidationContextSource(reporter.forChild(new ProblemReporter.FieldPathElement(key)), lootData);
+            final ValidationContextSource validator = new ValidationContextSource(reporter.forChild(new ProblemReporter.FieldPathElement(key)));
             criterion.triggerInstance().validate(validator);
         }));
     }

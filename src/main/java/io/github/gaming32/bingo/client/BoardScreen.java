@@ -38,8 +38,8 @@ public class BoardScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         if (BingoClient.clientGame == null) return;
         final PositionAndScale pos = getPosition();
         BingoClient.renderBingo(graphics, true, pos);
@@ -61,9 +61,9 @@ public class BoardScreen extends Screen {
         assert minecraft != null;
         if (BingoClient.clientGame != null && BingoClient.detectPress(event, getPosition())) {
             return true;
-        } else if (leftButton.visible && minecraft.options.keyLeft.matches(event)) {
+        } else if (leftButton.isVisible() && minecraft.options.keyLeft.matches(event)) {
             switchTeam(-1);
-        } else if (rightButton.visible && minecraft.options.keyRight.matches(event)) {
+        } else if (rightButton.isVisible() && minecraft.options.keyRight.matches(event)) {
             switchTeam(-1);
         }
         return super.keyPressed(event);
@@ -104,8 +104,8 @@ public class BoardScreen extends Screen {
     private void updateButtonVisibility() {
         assert minecraft != null;
         final boolean isSpectator = minecraft.player != null && minecraft.player.isSpectator();
-        leftButton.visible = isSpectator;
-        rightButton.visible = isSpectator;
+        leftButton.setVisible(isSpectator);
+        rightButton.setVisible(isSpectator);
     }
 
     private void switchTeam(int dir) {

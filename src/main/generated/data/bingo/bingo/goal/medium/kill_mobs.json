@@ -253,6 +253,14 @@
         },
         {
           "type": "bingo:entity",
+          "entity": "minecraft:frostbite",
+          "item": {
+            "count": 1,
+            "id": "minecraft:frostbite_spawn_egg"
+          }
+        },
+        {
+          "type": "bingo:entity",
           "entity": "minecraft:ghast",
           "item": {
             "count": 1,
