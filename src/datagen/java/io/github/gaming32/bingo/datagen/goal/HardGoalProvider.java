@@ -805,5 +805,9 @@ public class HardGoalProvider extends DifficultyGoalProvider {
             .tooltip("froglight")
             .tags(BingoTags.NETHER, BingoTags.OVERWORLD, BingoTags.RARE_BIOME)
             .antisynergy("froglight"));
+
+        addGoal(obtainSomeItemsFromTag(POLISHED_BLOCKS, BingoItemTags.POLISHED, "bingo.goal.polished_blocks", 6, 7)
+            .tooltip("polished_blocks")
+            .antisynergy("polished_blocks"));
     }
 }

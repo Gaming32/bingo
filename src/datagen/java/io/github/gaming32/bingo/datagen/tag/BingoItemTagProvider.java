@@ -231,6 +231,7 @@ public class BingoItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
         copy(BingoBlockTags.BASIC_MINERAL_BLOCKS, BingoItemTags.BASIC_MINERAL_BLOCKS);
         copy(BingoBlockTags.ALL_MINERAL_BLOCKS, BingoItemTags.ALL_MINERAL_BLOCKS);
+        copy(BingoBlockTags.POLISHED, BingoItemTags.POLISHED);
     }
 
     private static ResourceKey<Item> item(String path) {

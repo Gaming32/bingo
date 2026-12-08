@@ -1,0 +1,40 @@
+{
+  "criteria": {
+    "fall": {
+      "conditions": {
+        "block": {
+          "block": {
+            "blocks": "minecraft:brittle_ice"
+          }
+        }
+      },
+      "trigger": "bingo:fall_through_block"
+    }
+  },
+  "difficulty": "bingo:easy",
+  "icon": {
+    "type": "bingo:item",
+    "item": {
+      "count": 1,
+      "id": "minecraft:brittle_ice"
+    }
+  },
+  "name": {
+    "translate": "bingo.goal.fall_through_brittle_ice",
+    "with": [
+      {
+        "translate": "block.minecraft.brittle_ice"
+      }
+    ]
+  },
+  "requirements": [
+    [
+      "fall"
+    ]
+  ],
+  "tags": [
+    "bingo:action",
+    "bingo:rare_biome",
+    "bingo:overworld"
+  ]
+}

@@ -71,6 +71,7 @@ faeb8502b396021a28013faea4b12e3e95c3d11e data/bingo/bingo/goal/easy/drink_sus_st
 6917c3ddbb69731aac89292cf04b85925dcd9b69 data/bingo/bingo/goal/easy/egg.json
 9c180509b26974f5f71812545b564cf7288c0629 data/bingo/bingo/goal/easy/emerald.json
 e18c7b5fdfcca484f5fb2e6da93da8a2af69d976 data/bingo/bingo/goal/easy/ender_pearl.json
+cf53b2961efe6e1e4c2e6d980306e41c528575e4 data/bingo/bingo/goal/easy/fall_through_brittle_ice.json
 f44d7c72b92caf7bc6def6d7a2bcf27ce78f89c5 data/bingo/bingo/goal/easy/feather.json
 c86cc008430395d6b3a59d7f3a31cadb1b410a13 data/bingo/bingo/goal/easy/feed_golden_dandelion.json
 18a0ea4bdbc00230ac5260d53b18c9350b3c1c19 data/bingo/bingo/goal/easy/fermented_spider_eye.json
@@ -131,6 +132,7 @@ a4a3a6be57cc878caf679eded4359bd06273f198 data/bingo/bingo/goal/easy/open_door_wi
 ac56a8b14a4eed07f65fc51949dc666e8aada5b8 data/bingo/bingo/goal/easy/pink_dye.json
 0b7eb868a1067035627cdcdb82901632d2faaeb2 data/bingo/bingo/goal/easy/piston.json
 e7f075898a8fde17621787684214e0e46fd78460 data/bingo/bingo/goal/easy/place_fish_in_nether.json
+b34a25d675d1624bbacaf19bd86110a268dbe8de data/bingo/bingo/goal/easy/polished_blocks.json
 535ea2af569fa6b1c5ff6395c5bbe420bed2048a data/bingo/bingo/goal/easy/porkchops_in_soul_campfire.json
 c5a9e816505c512260917345b80007fe996b2ce9 data/bingo/bingo/goal/easy/pottery_sherd.json
 4a31e76ece3772a6f692c6f97b32c190acb2d505 data/bingo/bingo/goal/easy/pufferfish.json
@@ -151,6 +153,7 @@ ebda5ab70a415fe2fce62dc0aed0f871c1ef4ec4 data/bingo/bingo/goal/easy/shoot_button
 e841313409a47dd1dc5271ebf3266b286c36f3e4 data/bingo/bingo/goal/easy/sleep_in_nether.json
 8030d0a69ba88ce8442ab9fb1740a7d56b787f34 data/bingo/bingo/goal/easy/sleep_in_straw_bed.json
 4d96fb35a9cf65f9eff99ec43bce263222faa982 data/bingo/bingo/goal/easy/sleep_in_villager_bed.json
+ed49b92385f13e0ae2cacff280ebdf06da0a452d data/bingo/bingo/goal/easy/snow_bricks.json
 b2d92472de3b7a87591e936f757feb96786d8db7 data/bingo/bingo/goal/easy/soul_lantern.json
 388d0bc69d1a2241057733de4433451377397fe2 data/bingo/bingo/goal/easy/soul_sand.json
 3396c49e6ab25093e1d6c5f5244d7935e42c4ecc data/bingo/bingo/goal/easy/soul_soil.json
@@ -245,6 +248,7 @@ b3fbe1cd94071d637f1b1758df3749a32be2b4f2 data/bingo/bingo/goal/hard/never_wear_a
 e3d24467da208400a1e5f3174b5603c1c66fc620 data/bingo/bingo/goal/hard/pacifist.json
 f73a2e5e7f0ae32fdd3d6a75339b5bc0829cb9e0 data/bingo/bingo/goal/hard/piglin_brute_axe.json
 f5b5d03438cd27f1ca4e5dc60c012ea97378772e data/bingo/bingo/goal/hard/poison_parrot.json
+21f553cd26d7e4952937fffec912e1bf3f1a96f4 data/bingo/bingo/goal/hard/polished_blocks.json
 fa022d67dd6e06045aa50cb31e4a14ef472243de data/bingo/bingo/goal/hard/pop_totem.json
 2f49012e52d5f11ce97f2ba4f430031d3540f5a6 data/bingo/bingo/goal/hard/poplar_log.json
 4607bcb7ae7c1a8ae00dbd13b721c36a8aa18a2e data/bingo/bingo/goal/hard/poplar_wood.json
@@ -293,6 +297,7 @@ c0db490ee12462ebe03377a72734efe1fb68bcdd data/bingo/bingo/goal/medium/blue_shiel
 ab75b54b9d4898ebda99f1b54682daec7bc855a4 data/bingo/bingo/goal/medium/break_diamond_sword.json
 7a7aefd5dae2432d11004c78ab2d5df2e7fcb39c data/bingo/bingo/goal/medium/breed_mobs.json
 57e6f9691cd4009c3dd6731ab12d261a47a34b8d data/bingo/bingo/goal/medium/brown_wool.json
+b31272e8ea58c06e0f9806fb679f7ee6a00001e3 data/bingo/bingo/goal/medium/chiseled_packed_ice.json
 91a3102d8831454b33e59ab2397d7a16846b055b data/bingo/bingo/goal/medium/cinnabar.json
 0ac84148f5c23160f9f7859cedc208a948b1f6cb data/bingo/bingo/goal/medium/concrete.json
 445165e6174117e8074743f2715c54ef75551a2b data/bingo/bingo/goal/medium/create_copper_golem.json
@@ -335,6 +340,7 @@ c0b30d5f58b63991452530ea89b9dc874ade9c2d data/bingo/bingo/goal/medium/gunpowder.
 812bfcf372f7182ab76446b954ad0f09c71a988f data/bingo/bingo/goal/medium/harming_potion.json
 1d15366f2bc4b4db9d759faead9700eecdea69d7 data/bingo/bingo/goal/medium/healing_potion.json
 2545878064918be3b0d7ad8b60be6b98e37c7cdd data/bingo/bingo/goal/medium/heart_of_the_sea.json
+c85a1cddde8a0cb20a37d97ec7b8762032e1cb42 data/bingo/bingo/goal/medium/hit_mob_with_ice_ball.json
 a54dc971c3dd54b59fa9fd7f91bac2bcafccf5e3 data/bingo/bingo/goal/medium/honey_block.json
 2f2e382e6ba782cfb65e3111c6b76e53683be702 data/bingo/bingo/goal/medium/honeycomb_block.json
 360f925157f73cbbad2434f5a06975713ae3c71e data/bingo/bingo/goal/medium/ink_sac.json
@@ -364,9 +370,11 @@ a29a2c33106259e1cd65fcd4198de72de8d0ce2e data/bingo/bingo/goal/medium/melon_slic
 926d02d9395ecb9ee17323459ed60fa5b40505d4 data/bingo/bingo/goal/medium/obsidian.json
 99b6af9922a3185328f609d2bdeb456a5ed69935 data/bingo/bingo/goal/medium/ominous_banner.json
 f55067d3a23cf90a87e288ff86827d4d5a1707b3 data/bingo/bingo/goal/medium/one_by_one_hole.json
+389e9e5108235c05696b83c61a74b2f6d22b7be3 data/bingo/bingo/goal/medium/packed_ice_bricks.json
 9d7860670a2d01601b342e988cee0829412bf031 data/bingo/bingo/goal/medium/phantom_membrane.json
 562fc469cbef63e8313f2d8ce0ec625a04e2cb49 data/bingo/bingo/goal/medium/pillager_crossbow.json
 9008d9ee57ba9ff345422e7628bfb18329e53b04 data/bingo/bingo/goal/medium/poison_potion.json
+a2b883cb531dc0bbb3dd883949f4a3c0e5445a5e data/bingo/bingo/goal/medium/polished_blocks.json
 b401cad29800bea17a3257a659c98d484f8876ec data/bingo/bingo/goal/medium/potted_cactus.json
 a74b29ff6fa517aadca605112fe970b36cc8809b data/bingo/bingo/goal/medium/prismarine_crystals.json
 d0a92172e7c5aead99bfde4a49852745a4fc7f85 data/bingo/bingo/goal/medium/quartz_block.json
@@ -521,6 +529,7 @@ eeebce9b6b330b4ffa6658f1632313915b9303cb data/bingo/bingo/goal/very_hard/myceliu
 7f3663fd8a1141e2c0f08ca36e5188948ff8f079 data/bingo/bingo/goal/very_hard/ores.json
 2179915209625ccdff65b6fbabd09d9d10287242 data/bingo/bingo/goal/very_hard/panda_slime_ball.json
 aa00f65bc67baa11346da62b2367a5a74a4a6f76 data/bingo/bingo/goal/very_hard/party_parrots.json
+e44995f58ab4e71303e5aea267941e31b7ea5996 data/bingo/bingo/goal/very_hard/polished_blocks.json
 fce9768c213df352399e47f7aa1f876adeed2d2a data/bingo/bingo/goal/very_hard/shulker_in_overworld.json
 d16c572ca85f1ecd97d321bd81bcadca73b8dca6 data/bingo/bingo/goal/very_hard/sleep_in_mansion.json
 7808d79a23c74c9d1a45cf33fcac7f90ec1eb5d3 data/bingo/bingo/goal/very_hard/status_effects.json

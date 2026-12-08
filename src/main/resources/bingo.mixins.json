@@ -15,6 +15,7 @@
     "MixinBlock",
     "MixinBlockItem",
     "MixinBoneMealItem",
+    "MixinBrittleIceBlock",
     "MixinButtonBlock",
     "MixinCombatTracker",
     "MixinCommandSourceStack",

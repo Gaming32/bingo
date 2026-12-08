@@ -41,6 +41,7 @@ import io.github.gaming32.bingo.triggers.DifferentColoredShieldsTrigger;
 import io.github.gaming32.bingo.triggers.DoorOpenedByTargetTrigger;
 import io.github.gaming32.bingo.triggers.EntityDieNearPlayerTrigger;
 import io.github.gaming32.bingo.triggers.EquipItemTrigger;
+import io.github.gaming32.bingo.triggers.FallThroughBlockTrigger;
 import io.github.gaming32.bingo.triggers.FillBundleTrigger;
 import io.github.gaming32.bingo.triggers.GrowFeatureTrigger;
 import io.github.gaming32.bingo.triggers.HasSomeFoodItemsTrigger;
@@ -1162,6 +1163,19 @@ public class EasyGoalProvider extends DifficultyGoalProvider {
             .name("feed_golden_dandelion")
             .tooltip("feed_golden_dandelion")
             .icon(context, new IndicatorIcon(new EntityTypeTagCycleIcon(BingoEntityTypeTags.CAN_BE_AGE_LOCKED), ItemIcon.ofItem(Items.GOLDEN_DANDELION))));
+
+        addGoal(obtainSomeItemsFromTag(POLISHED_BLOCKS, BingoItemTags.POLISHED, "bingo.goal.polished_blocks", 2, 3)
+            .tooltip("polished_blocks")
+            .antisynergy("polished_blocks"));
+        addGoal(obtainItemGoal(SNOW_BRICKS, items, Items.SNOW_BRICKS, 16, 32)
+            .tags(BingoTags.RARE_BIOME, BingoTags.OVERWORLD));
+        addGoal(GoalBuilder.of(FALL_THROUGH_BRITTLE_ICE)
+            .criterion(context, "fall", FallThroughBlockTrigger.TriggerInstance.fallThroughBlock(
+                BlockPredicate.Builder.block().of(blocks, Blocks.BRITTLE_ICE)
+            ))
+            .tags(BingoTags.ACTION, BingoTags.RARE_BIOME, BingoTags.OVERWORLD)
+            .name(Component.translatable("bingo.goal.fall_through_brittle_ice", Blocks.BRITTLE_ICE.getName()))
+            .icon(context, Items.BRITTLE_ICE));
     }
 
     private GoalBuilder eatEntireCake(HolderGetter<Block> blocks) {
