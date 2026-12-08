@@ -14,9 +14,8 @@ import com.mojang.serialization.JsonOps;
 import io.github.gaming32.bingo.Bingo;
 import it.unimi.dsi.fastutil.Hash;
 import net.minecraft.SharedConstants;
-import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
@@ -33,9 +32,11 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
 
@@ -275,11 +276,12 @@ public class BingoUtil {
             : squareRadius / sin;
     }
 
-    public static <T> HolderSet<T> toHolderSet(HolderGetter<T> registry, ResourceOrTagKeyArgument.Result<T> result) {
-        return result.unwrap().map(
-            resource -> HolderSet.direct(registry.getOrThrow(resource)),
-            registry::getOrThrow
-        );
+    public static <T> HolderSet<T> toHolderSet(ResourceOrTagArgument.Result<T> result) {
+        return result.unwrap().map(HolderSet::direct, named -> named);
+    }
+
+    public static ValidationContext withContextKeySet(ValidationContext context, ContextKeySet contextKeySet) {
+        return new ValidationContext(context.reporter(), contextKeySet, context.visitedObjects);
     }
 
     public static <T> Set<T> copyAndAdd(Set<T> set, T value) {

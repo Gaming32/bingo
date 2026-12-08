@@ -135,7 +135,7 @@ public class BingoBoard {
             } catch (IllegalArgumentException e) {
                 throw new InvalidGoalException(generatedSheet[i].id(), e);
             }
-            goal.validateAndLog(registries);
+            goal.validateAndLog();
             if (generatedSheet[i].goal().getSpecialType() == BingoTag.SpecialType.NEVER) {
                 board.states[i] = Teams.fromAll(teamCount);
             }

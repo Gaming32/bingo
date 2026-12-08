@@ -38,7 +38,6 @@ import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.advancements.CriterionProgress;
 import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.advancements.triggers.Criterion;
-import net.minecraft.core.Holder;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
@@ -294,7 +293,7 @@ public class BingoGame {
             }
             for (final ServerPlayer player : playerList.getPlayers()) {
                 player.connection.send(new ClientboundSoundEntityPacket(
-                    Holder.direct(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.MASTER,
+                    SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER,
                     player,1f, 1f, player.getRandom().nextLong()
                 ));
             }
@@ -824,7 +823,7 @@ public class BingoGame {
         if (remainingTeams.count() > 1) {
             for (final ServerPlayer player : playerList.getPlayers()) {
                 player.connection.send(new ClientboundSoundEntityPacket(
-                    Holder.direct(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.MASTER,
+                    SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER,
                     player,1f, 1f, player.getRandom().nextLong()
                 ));
             }

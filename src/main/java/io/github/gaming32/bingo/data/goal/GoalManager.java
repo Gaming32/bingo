@@ -35,7 +35,7 @@ public class GoalManager {
         goals.listElements().forEach(entry -> {
             final var goal = entry.value();
             final GoalHolder holder = new GoalHolder(entry.key().identifier(), goal);
-            validate(registries, holder);
+            validate(holder);
             byDifficulty.computeIfAbsent(goal.getDifficulty().value().number(), _ -> ImmutableList.builder()).add(holder);
             goalCount.increment();
         });
@@ -65,10 +65,10 @@ public class GoalManager {
         return goalsByDifficulty.getOrDefault(difficulty, List.of());
     }
 
-    private void validate(HolderLookup.Provider registries, GoalHolder holder) {
+    private void validate(GoalHolder holder) {
         final var collector = new ProblemReporter.Collector();
-        holder.goal().validateParsedCriteria(collector, registries);
-        if (!collector.isEmpty()) {
+        holder.goal().validateParsedCriteria(collector);
+        if (collector.hasAnyProblems()) {
             Bingo.LOGGER.warn("Found validation problems in goal {}:\n{}", holder.id(), collector.getReport());
         }
     }

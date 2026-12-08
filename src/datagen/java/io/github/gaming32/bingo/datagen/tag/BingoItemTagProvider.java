@@ -141,7 +141,7 @@ public class BingoItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
         final var trimTemplatesBuilder = builder(BingoItemTags.TRIM_TEMPLATES);
         VanillaRecipeProvider.smithingTrims()
-            .map(trimTemplate -> trimTemplate.template().builtInRegistryHolder().key())
+            .map(VanillaRecipeProvider.TrimTemplateIds::templateItem)
             .forEach(trimTemplatesBuilder::add);
 
         final var vanillaMeat = BingoDataGenUtil.loadVanillaTag(ItemTags.MEAT, registries::lookupOrThrow);

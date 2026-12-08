@@ -14,6 +14,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -28,7 +29,7 @@ public record HasOnlyBeenDamagedByCondition(
     Optional<TagPredicate<EntityType<?>>> directEntityTypeTag,
     Optional<ResourceKey<DamageType>> damageType,
     Optional<TagPredicate<DamageType>> damageTypeTag
-) implements LootItemCondition {
+) implements LootItemCondition.ContextUser {
 
     public static final MapCodec<HasOnlyBeenDamagedByCondition> CODEC = RecordCodecBuilder.mapCodec(instance ->
         instance.group(
@@ -73,8 +74,12 @@ public record HasOnlyBeenDamagedByCondition(
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams() {
         return Set.of(LootContextParams.THIS_ENTITY);
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     public static Builder builder() {

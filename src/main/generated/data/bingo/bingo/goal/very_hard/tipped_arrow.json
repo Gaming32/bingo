@@ -391,6 +391,21 @@
           },
           "id": "minecraft:tipped_arrow"
         }
+      },
+      {
+        "type": "bingo:item",
+        "item": {
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:freezing"
+            }
+          },
+          "count": {
+            "bingo_type": "bingo:sub",
+            "key": "count"
+          },
+          "id": "minecraft:tipped_arrow"
+        }
       }
     ]
   },

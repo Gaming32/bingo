@@ -13,6 +13,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.Validatable;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -82,8 +83,9 @@ public class EntityKilledPlayerTrigger extends SimpleCriterionTrigger<EntityKill
         public void validate(ValidationContextSource validator) {
             SimpleInstance.super.validate(validator);
             Validatable.validateHolder(validator.entityContext(), "credited_entity", creditedEntity);
-            Validatable.validateHolder(validator.entityContext(), "direct_entity", directEntity);
-            Validatable.validateHolder(validator.entityContext(), "source_entity", sourceEntity);
+            final ValidationContext optionalEntityContext = validator.context(BingoContextKeySets.ADVANCEMENT_OPTIONAL_ENTITY);
+            Validatable.validateHolder(optionalEntityContext, "direct_entity", directEntity);
+            Validatable.validateHolder(optionalEntityContext, "source_entity", sourceEntity);
         }
     }
 

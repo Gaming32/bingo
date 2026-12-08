@@ -289,9 +289,9 @@ public final class BingoDataGenUtil {
     }
 
     public static <T> RegistryOps<T> createRegistryOps(DynamicOps<T> parent, DatagenRegistryLookup context) {
-        return RegistryOps.create(parent, new RegistryOps.RegistryInfoLookup() {
+        return RegistryOps.create(parent, new HolderGetter.Provider() {
             @Override
-            public <R> Optional<HolderGetter<R>> lookup(ResourceKey<? extends Registry<? extends R>> registryKey) {
+            public <R> Optional<? extends HolderGetter<R>> lookup(ResourceKey<? extends Registry<? extends R>> registryKey) {
                 try {
                     return Optional.of(context.lookup(registryKey));
                 } catch (Exception _) {

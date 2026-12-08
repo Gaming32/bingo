@@ -1,9 +1,10 @@
 package io.github.gaming32.bingo.datagen;
 
 import com.mojang.brigadier.CommandDispatcher;
+import io.github.gaming32.bingo.BingoCommand;
+import net.minecraft.commands.ArgumentUtils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.synchronization.ArgumentUtils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -25,8 +26,8 @@ public class BingoCommandDumper implements DataProvider {
     public CompletableFuture<?> run(CachedOutput output) {
         final Path result = this.output.getOutputFolder(PackOutput.Target.REPORTS).resolve("bingo_command.json");
         return registries.thenCompose(provider -> {
-            final CommandDispatcher<CommandSourceStack> commandDispatcher =
-                new Commands(Commands.CommandSelection.ALL, Commands.createValidationContext(provider)).getDispatcher();
+            final CommandDispatcher<CommandSourceStack> commandDispatcher = new CommandDispatcher<>();
+            BingoCommand.register(commandDispatcher, Commands.createValidationContext(), Commands.CommandSelection.ALL);
             return DataProvider.saveStable(output, ArgumentUtils.serializeNodeToJson(
                 commandDispatcher, commandDispatcher.getRoot().getChild("bingo")
             ), result);

@@ -1,5 +1,8 @@
 {
   "values": [
+    "minecraft:calcite_slab",
+    "minecraft:polished_calcite_slab",
+    "minecraft:polished_calcite_brick_slab",
     "minecraft:tuff_slab",
     "minecraft:polished_tuff_slab",
     "minecraft:tuff_brick_slab",
@@ -64,7 +67,9 @@
     "minecraft:prismarine_slab",
     "minecraft:prismarine_brick_slab",
     "minecraft:dark_prismarine_slab",
+    "minecraft:snow_brick_slab",
     "minecraft:resin_brick_slab",
+    "minecraft:packed_ice_brick_slab",
     "minecraft:white_concrete_slab",
     "minecraft:orange_concrete_slab",
     "minecraft:magenta_concrete_slab",

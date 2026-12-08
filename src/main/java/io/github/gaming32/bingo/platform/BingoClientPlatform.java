@@ -48,6 +48,6 @@ public final class BingoClientPlatform {
             return CompletableFuture.completedFuture(response);
         });
 
-        HudElementRegistry.addLast(Identifiers.bingo("hud"), (graphics, deltaTracker) -> BingoClient.renderBoardOnHud(Minecraft.getInstance(), graphics));
+        HudElementRegistry.addLast(Identifiers.bingo("hud"), graphics -> BingoClient.renderBoardOnHud(Minecraft.getInstance(), graphics));
     }
 }

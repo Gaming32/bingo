@@ -1,4 +1,4 @@
-// 26.3	-999999999-01-01T00:00:00	Bingo/Bingo registries
+// 26.4	-999999999-01-01T00:00:00	Bingo/Bingo registries
 a9f72075009412853f311f802e5a8cc82026e3b1 data/bingo/bingo/difficulty/easy.json
 c9569c8872f3f25555109253e266f5c683ed2377 data/bingo/bingo/difficulty/hard.json
 de8a0760a96282ce0120de5a0068c43bd439bbbe data/bingo/bingo/difficulty/medium.json
@@ -343,7 +343,7 @@ d2b0d6a8dd9714a472882be430c222fe5e9dfa96 data/bingo/bingo/goal/medium/iron_block
 3a1cde991bedb76afef39d1f6fd0dda1ba1168b9 data/bingo/bingo/goal/medium/kill_golem.json
 98fb582fc4d84172394c3c2deae6a20f23a1b25a data/bingo/bingo/goal/medium/kill_hostile_on_cushion.json
 f457134fccdd3477671601e3e177a18a63e3108b data/bingo/bingo/goal/medium/kill_hostile_with_berries.json
-9c64f5c97abff396d500a823b928b7e7d10218f1 data/bingo/bingo/goal/medium/kill_mobs.json
+6c609ce3fbadfdd988fb4001129db2381bd25c27 data/bingo/bingo/goal/medium/kill_mobs.json
 5b68c79048f12dacf05b973405365fe2c30575db data/bingo/bingo/goal/medium/kill_self_with_arrow.json
 f8a72f8f292431ae14a79d218fbee128bab202fa data/bingo/bingo/goal/medium/kill_with_crystal.json
 3d89fa541171469d187a87186d3181d868e31717 data/bingo/bingo/goal/medium/lapis_block.json
@@ -509,7 +509,7 @@ d3ef6166cfd126b4fcd41ef11825c26c47b2d6dd data/bingo/bingo/goal/very_hard/beacon_
 2b20d5afee33abdb186e575028fbb10147cbbe46 data/bingo/bingo/goal/very_hard/complete_full_size_end_map.json
 2a9d98e9d0b7c4d5ee16dc44ce7837ed574110d0 data/bingo/bingo/goal/very_hard/coral_blocks.json
 2d408aa1127ff883af6a5973b8de44d8efb438e8 data/bingo/bingo/goal/very_hard/diamond_block.json
-8968cb293914be0d67c19d721209d18c4e686224 data/bingo/bingo/goal/very_hard/different_potions.json
+60739e528b56bf82f4cb0a336be7c2e3fddab036 data/bingo/bingo/goal/very_hard/different_potions.json
 01ec087948f24ada3b2b530d63c66b59075f32e6 data/bingo/bingo/goal/very_hard/duplicate_allay.json
 daaf0ac77d9d38f09bc2543cf9a944976704e8d5 data/bingo/bingo/goal/very_hard/full_netherite_armor_and_tools.json
 f7733d1d7705f36a0687d3428c7b0408948aaa8c data/bingo/bingo/goal/very_hard/full_power_conduit.json
@@ -525,7 +525,7 @@ fce9768c213df352399e47f7aa1f876adeed2d2a data/bingo/bingo/goal/very_hard/shulker
 d16c572ca85f1ecd97d321bd81bcadca73b8dca6 data/bingo/bingo/goal/very_hard/sleep_in_mansion.json
 7808d79a23c74c9d1a45cf33fcac7f90ec1eb5d3 data/bingo/bingo/goal/very_hard/status_effects.json
 d88b559c7bf88e06f6eb8a22a433bd8b27f3bfd2 data/bingo/bingo/goal/very_hard/tame_wolf_variants.json
-9f89459f803fe25ff137c3374f34799c20ba3894 data/bingo/bingo/goal/very_hard/tipped_arrow.json
+ed5cb1e683bd112f7bd6e51262a468b29ee768e7 data/bingo/bingo/goal/very_hard/tipped_arrow.json
 002170041c7520beb160ecaafb38b842167293b9 data/bingo/bingo/goal/very_hard/torchflower_and_pitcher_plant.json
 6cb4a6f84ca457f256f154feb3cccc08e22c59e4 data/bingo/bingo/goal/very_hard/trident.json
 5bded69c8136d7b0235e21a8c63948ead7828c94 data/bingo/bingo/goal/very_hard/wither_rose.json

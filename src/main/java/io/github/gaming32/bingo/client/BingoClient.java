@@ -29,13 +29,13 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -316,7 +316,7 @@ public class BingoClient {
         final int goalCount = clientGame.shape().getGoalCount(clientGame.size());
 
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             BOARD_TEXTURE, 0, 0,
             7 + 18 * visualSize.x() + 7,
             17 + 18 * visualSize.y() + 7
@@ -326,7 +326,7 @@ public class BingoClient {
             final Vec2i slotPos = clientGame.shape().getCoords(clientGame.size(), goalIndex);
             final int slotX = slotPos.x() * 18 + 7;
             final int slotY = slotPos.y() * 18 + 17;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BOARD_CELL_TEXTURE, slotX, slotY, 18, 18);
+            graphics.blitSprite(GuiPipeline.TEXTURED, BOARD_CELL_TEXTURE, slotX, slotY, 18, 18);
         }
 
         renderBoardTitle(graphics, minecraft.font);
@@ -336,7 +336,7 @@ public class BingoClient {
             final Vec2i slotPos = mousePos.getSlotPos(clientGame);
             final int slotX = slotPos.x() * 18 + 8;
             final int slotY = slotPos.y() * 18 + 18;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, slotX - 4, slotY - 4, 24, 24);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, slotX - 4, slotY - 4, 24, 24);
             graphics.pose().popMatrix();
         }
 
@@ -392,7 +392,7 @@ public class BingoClient {
             final Vec2i slotPos = mousePos.getSlotPos(clientGame);
             final int slotX = slotPos.x() * 18 + 8;
             final int slotY = slotPos.y() * 18 + 18;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, slotX - 4, slotY - 4, 24, 24);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, slotX - 4, slotY - 4, 24, 24);
         }
 
         if (!clientGame.nerfedTeams().and(clientTeam)) {

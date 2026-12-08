@@ -10,8 +10,9 @@ import io.github.gaming32.bingo.util.BingoUtil;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -86,6 +87,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
 @SuppressWarnings("UnstableApiUsage")
 public class BingoClientGameTest implements FabricClientGameTest {
@@ -215,8 +217,7 @@ public class BingoClientGameTest implements FabricClientGameTest {
         }
         singleplayerContext.getConnection().waitForClientboundPackets();
         context.runOnClient(client -> {
-            var button = (MerchantScreen.TradeOfferButton) Screens.getWidgets(Objects.requireNonNull(client.gui.screen()))
-                .stream()
+            var button = (MerchantScreen.TradeOfferButton) flattenChildren(Objects.requireNonNull(client.gui.screen()))
                 .filter(widget -> widget instanceof MerchantScreen.TradeOfferButton)
                 .findFirst()
                 .orElseThrow();
@@ -226,6 +227,12 @@ public class BingoClientGameTest implements FabricClientGameTest {
             Objects.requireNonNull(client.gameMode).handleContainerInput(menu.containerId, resultSlot.index, InputConstants.MOUSE_BUTTON_LEFT, ContainerInput.QUICK_MOVE, client.player);
         });
         singleplayerContext.getConnection().waitForServerboundPackets();
+    }
+
+    private static Stream<GuiEventListener> flattenChildren(ContainerEventHandler container) {
+        return container.children().stream().flatMap(child -> child instanceof ContainerEventHandler childContainer
+            ? Stream.concat(Stream.of(child), flattenChildren(childContainer))
+            : Stream.of(child));
     }
 
     static void testGoal(ClientGameTestContext context, TestSingleplayerContext singleplayerContext, Identifier goalId, Runnable testRunner) {

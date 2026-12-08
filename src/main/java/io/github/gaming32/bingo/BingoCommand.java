@@ -3,9 +3,6 @@ package io.github.gaming32.bingo;
 import com.demonwav.mcdev.annotations.Translatable;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.LongArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.Dynamic3CommandExceptionType;
@@ -19,7 +16,6 @@ import io.github.gaming32.bingo.data.BingoDifficulties;
 import io.github.gaming32.bingo.data.BingoDifficulty;
 import io.github.gaming32.bingo.data.BingoRegistries;
 import io.github.gaming32.bingo.data.BingoTag;
-import io.github.gaming32.bingo.data.goal.BingoGoal;
 import io.github.gaming32.bingo.data.goal.GoalHolder;
 import io.github.gaming32.bingo.data.goal.GoalManager;
 import io.github.gaming32.bingo.ext.MinecraftServerExt;
@@ -33,15 +29,20 @@ import io.github.gaming32.bingo.network.messages.s2c.RemoveBoardPayload;
 import io.github.gaming32.bingo.util.Vec2i;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.LongArgument;
+import net.minecraft.commands.arguments.ResourceArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.TeamArgument;
 import net.minecraft.commands.arguments.TeamColorArgument;
 import net.minecraft.commands.arguments.TimeArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.ClickEvent;
@@ -49,11 +50,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
@@ -95,14 +94,8 @@ public class BingoCommand {
         ));
     private static final DynamicCommandExceptionType DUPLICATE_TEAMS =
         new DynamicCommandExceptionType(team -> Bingo.translatableEscape("bingo.duplicate_teams", ((PlayerTeam)team).getFormattedDisplayName()));
-    private static final DynamicCommandExceptionType UNKNOWN_DIFFICULTY =
-        new DynamicCommandExceptionType(difficultyId -> Bingo.translatableEscape("bingo.unknown_difficulty", difficultyId));
     private static final DynamicCommandExceptionType UNKNOWN_GOAL =
         new DynamicCommandExceptionType(goalId -> Bingo.translatableEscape("bingo.unknown_goal", goalId));
-    private static final DynamicCommandExceptionType UNKNOWN_TAG =
-        new DynamicCommandExceptionType(tagId -> Bingo.translatableEscape("bingo.unknown_tag", tagId));
-    private static final DynamicCommandExceptionType UNKNOWN_GAMEMODE =
-        new DynamicCommandExceptionType(gamemodeId -> Bingo.translatableEscape("bingo.unknown_gamemode", gamemodeId));
     private static final DynamicCommandExceptionType INVALID_GOAL =
         new DynamicCommandExceptionType(e -> Bingo.translatable("bingo.start.invalid_goal").withStyle(s -> s
             .withHoverEvent(new HoverEvent.ShowText(Component.nullToEmpty(((InvalidGoalException)e).getMessage())))
@@ -125,15 +118,15 @@ public class BingoCommand {
     private static final SimpleCommandExceptionType NOT_NERFED =
         new SimpleCommandExceptionType(Bingo.translatable("bingo.not_nerfed"));
 
-    private static final SuggestionProvider<CommandSourceStack> ACTIVE_GOAL_SUGGESTOR = (context, builder) -> {
-        final var game = ((MinecraftServerExt) context.getSource().getServer()).bingo$getGame();
+    private static final SuggestionProvider<CommandSourceStack> ACTIVE_GOAL_SUGGESTOR = SuggestionProviders.serverOnly((server, context, builder) -> {
+        final var game = ((MinecraftServerExt) server).bingo$getGame();
         if (game == null) {
             return builder.buildFuture();
         }
-        return SharedSuggestionProvider.suggestResource(
+        return SuggestionContext.suggestResource(
             Arrays.stream(game.getBoard().getGoals()).map(ActiveGoal::id), builder
         );
-    };
+    });
 
     private static final CommandSwitch<Boolean> REQUIRE_CLIENT = CommandSwitch.storeTrue("--require-client");
     private static final CommandSwitch<Boolean> CONTINUE_AFTER_WIN = CommandSwitch.storeTrue("--continue-after-win");
@@ -141,36 +134,39 @@ public class BingoCommand {
     private static final CommandSwitch<Boolean> INCLUDE_INACTIVE_TEAMS = CommandSwitch.storeTrue("--include-inactive-teams");
 
     private static final CommandSwitch<String> SHAPE = CommandSwitch
-        .argument("--shape", StringArgumentType.word())
-        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(Arrays.stream(BoardShape.values()).map(BoardShape::getSerializedName), builder))
+        .argument("--shape", StringArgument.word())
+        .getter(StringArgument::getString)
+        .suggests(SuggestionProviders.serverOnly(
+            (server, ctx, builder) -> SuggestionContext.suggest(Arrays.stream(BoardShape.values()).map(BoardShape::getSerializedName), builder)
+        ))
         .build(BoardShape.SQUARE.getSerializedName());
     private static final CommandSwitch<Integer> SIZE = CommandSwitch
-        .argument("--size", IntegerArgumentType.integer())
+        .argument("--size", IntegerArgument.integer())
+        .getter(IntegerArgument::getInteger)
         .build(BingoBoard.DEFAULT_SIZE);
     private static final CommandSwitch<Long> SEED = CommandSwitch
-        .argument("--seed", LongArgumentType.longArg())
+        .argument("--seed", LongArgument.longArg())
+        .getter(LongArgument::getLong)
         .build(RandomSupport::generateUniqueSeed);
     private static final CommandSwitch<Integer> TIME_LIMIT = CommandSwitch
         .argument("--time-limit", TimeArgument.time(-1))
-        .getter(IntegerArgumentType::getInteger)
+        .getter(IntegerArgument::getInteger)
         .build(-1);
     private static final CommandSwitch<Integer> AUTO_FORFEIT_TIME = CommandSwitch
         .argument("--auto-forfeit-time", TimeArgument.time(0))
-        .getter(IntegerArgumentType::getInteger)
+        .getter(IntegerArgument::getInteger)
         .build(BingoGame.DEFAULT_AUTO_FORFEIT_TICKS);
     private static final CommandSwitch<Holder.Reference<BingoDifficulty>> DIFFICULTY = CommandSwitch
         .resource("--difficulty", BingoRegistries.DIFFICULTY)
-        .unknownExceptionType(UNKNOWN_DIFFICULTY)
         .build(BingoDifficulties.MEDIUM);
     private static final CommandSwitch<Holder.Reference<BingoGameMode>> GAMEMODE = CommandSwitch
         .resource("--gamemode", BingoRegistries.GAME_MODE)
-        .unknownExceptionType(UNKNOWN_GAMEMODE)
         .build(BingoGameMode.STANDARD.key());
 
     private static final CommandSwitch<Set<GoalHolder>> REQUIRE_GOAL = CommandSwitch
-        .<ResourceKey<BingoGoal>, GoalHolder>specialArgument("--require-goal", ResourceKeyArgument.key(BingoRegistries.GOAL))
+        .<Holder.Reference<?>, GoalHolder>specialArgument("--require-goal", ResourceArgument.resource(BingoRegistries.GOAL))
         .getter((context, arg) -> {
-            final var key = ResourceKeyArgument.getRegistryKey(context, arg, BingoRegistries.GOAL, INVALID_GOAL);
+            final var key = ResourceArgument.getResource(context, arg, BingoRegistries.GOAL).key();
             final var goal = GoalManager.getInstance(context.getSource().getServer()).getGoal(key.identifier());
             if (goal == null) {
                 throw UNKNOWN_GOAL.create(key.identifier());
@@ -180,7 +176,6 @@ public class BingoCommand {
         .buildRepeatable(LinkedHashSet::new);
     private static final CommandSwitch<HolderSet<BingoTag>> EXCLUDE_TAG = CommandSwitch
         .resource("--exclude-tag", BingoRegistries.TAG)
-        .unknownExceptionType(UNKNOWN_TAG)
         .buildRepeatable();
 
     public static void register(
@@ -190,11 +185,10 @@ public class BingoCommand {
     ) {
         final CommandNode<CommandSourceStack> bingoCommand = dispatcher.register(literal("bingo")
             .then(literal("start")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             )
             .then(literal("stop")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)
-                        && source.getServer() != null && ((MinecraftServerExt) source.getServer()).bingo$getGame() != null)
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .executes(ctx -> {
                     final var game = ((MinecraftServerExt) ctx.getSource().getServer()).bingo$getGame();
                     if (game == null) {
@@ -205,20 +199,17 @@ public class BingoCommand {
                 })
             )
             .then(literal("reset")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .executes(BingoCommand::resetGame)
             )
             .then(literal("forfeit")
-                .requires(source -> source.getServer() != null && ((MinecraftServerExt) source.getServer()).bingo$getGame() != null)
                 .executes(ctx -> forfeit(ctx.getSource()))
                 .then(argument("team", TeamArgument.team())
-                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)
-                            && source.getServer() != null && ((MinecraftServerExt) source.getServer()).bingo$getGame() != null)
+                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                     .executes(ctx -> forfeit(ctx.getSource(), TeamArgument.getTeam(ctx, "team")))
                 )
             )
             .then(literal("board")
-                .requires(source -> source.getServer() != null && ((MinecraftServerExt) source.getServer()).bingo$getGame() != null)
                 .executes(ctx -> {
                     final var game = ((MinecraftServerExt) ctx.getSource().getServer()).bingo$getGame();
                     if (game == null) {
@@ -240,7 +231,7 @@ public class BingoCommand {
                         default -> throw CANNOT_SHOW_BOARD.create(size);
                     };
 
-                    final var registries = ctx.getSource().registryAccess();
+                    final var registries = ctx.getSource().getServer().registryAccess();
                     ctx.getSource().getPlayerOrException().openMenu(new MenuProvider() {
                         @Override
                         public AbstractContainerMenu createMenu(int syncId, Inventory inventory, Player player) {
@@ -287,7 +278,7 @@ public class BingoCommand {
                     })
                 )
                 .then(literal("difficulties")
-                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                     .executes(ctx -> {
                         final var game = ((MinecraftServerExt) ctx.getSource().getServer()).bingo$getGame();
                         if (game == null) {
@@ -313,8 +304,7 @@ public class BingoCommand {
                 )
             )
             .then(literal("goals")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)
-                        && source.getServer() != null && ((MinecraftServerExt) source.getServer()).bingo$getGame() != null)
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(argument("players", EntityArgument.players())
                     .then(literal("award")
                         .then(argument("goal", IdentifierArgument.id())
@@ -331,18 +321,18 @@ public class BingoCommand {
                 )
             )
             .then(literal("teams")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(literal("create")
                     .then(argument("color", TeamColorArgument.teamColor())
-                        .suggests((context, builder) -> {
-                            final ServerScoreboard scoreboard = context.getSource().getServer().getScoreboard();
-                            return SharedSuggestionProvider.suggest(
+                        .suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
+                            final ServerScoreboard scoreboard = server.getScoreboard();
+                            return SuggestionContext.suggest(
                                 Arrays.stream(TeamColor.values())
                                     .map(TeamColor::getSerializedName)
                                     .filter(n -> scoreboard.getPlayerTeam(n) == null),
                                 builder
                             );
-                        })
+                        }))
                         .executes(context -> {
                             final TeamColor color = TeamColorArgument.getTeamColor(context, "color");
                             final String name = color.getSerializedName();
@@ -379,18 +369,18 @@ public class BingoCommand {
                     ))
                     .then(argument("players", EntityArgument.players())
                         .executes(context -> randomizeTeams(context, EntityArgument.getPlayers(context, "players"), null))
-                        .then(argument("groups", IntegerArgumentType.integer(1))
+                        .then(argument("groups", IntegerArgument.integer(1))
                             .executes(context -> randomizeTeams(
                                 context,
                                 EntityArgument.getPlayers(context, "players"),
-                                IntegerArgumentType.getInteger(context, "groups")
+                                IntegerArgument.getInteger(context, "groups")
                             ))
                         )
                     )
                 )
             )
             .then(literal("time-limit")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(literal("set")
                     .then(argument("time-limit", TimeArgument.time(-1))
                         .executes(ctx -> {
@@ -398,7 +388,7 @@ public class BingoCommand {
                             if (game == null) {
                                 throw NO_GAME_RUNNING.create();
                             }
-                            int timeLimit = IntegerArgumentType.getInteger(ctx, "time-limit");
+                            int timeLimit = IntegerArgument.getInteger(ctx, "time-limit");
                             final long scheduledEndTime = timeLimit > 0 ? ctx.getSource().getServer().overworld().getGameTime() + timeLimit : 0;
                             game.setScheduledEndTime(ctx.getSource().getServer(), scheduledEndTime);
                             return 1;

@@ -8,13 +8,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
 
-public record OneByOneHoleCondition(int bottom, int top, BlockPredicate predicate) implements LootItemCondition {
+public record OneByOneHoleCondition(int bottom, int top, BlockPredicate predicate) implements LootItemCondition.ContextUser {
     public static final MapCodec<OneByOneHoleCondition> CODEC = RecordCodecBuilder.mapCodec(instance ->
         instance.group(
             Codec.INT.fieldOf("bottom").forGetter(OneByOneHoleCondition::bottom),
@@ -45,7 +47,20 @@ public record OneByOneHoleCondition(int bottom, int top, BlockPredicate predicat
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams() {
         return Set.of(LootContextParams.ORIGIN);
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+    }
+
+    @Override
+    public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+        if (bottom > top && context.contextKeySet().required().contains(LootContextParams.ORIGIN)) {
+            return true;
+        }
+
+        return ContextUser.super.constantValue(context);
     }
 }

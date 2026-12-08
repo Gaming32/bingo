@@ -62,7 +62,7 @@ public class GrowBeeNestTreeTrigger extends SimpleCriterionTrigger<GrowBeeNestTr
         @Override
         public void validate(ValidationContextSource validator) {
             SimpleInstance.super.validate(validator);
-            nest.ifPresent(p -> Validatable.validateHolder(validator.context(LootContextParamSets.ADVANCEMENT_LOCATION), "nest", nest));
+            Validatable.validateHolder(validator.context(LootContextParamSets.ADVANCEMENT_LOCATION), "nest", nest);
         }
     }
 }
