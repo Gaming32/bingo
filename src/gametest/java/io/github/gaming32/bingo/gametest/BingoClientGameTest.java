@@ -322,6 +322,9 @@ public class BingoClientGameTest implements FabricClientGameTest {
             player.setAirSupply(player.getMaxAirSupply());
             player.clearFire();
             player.setExperienceLevels(0);
+            for (Identifier cooldownGroup : List.copyOf(player.getCooldowns().cooldowns.keySet())) {
+                player.getCooldowns().removeCooldown(cooldownGroup);
+            }
 
             ServerLevel level = Objects.requireNonNull(server.getLevel(dimension.key));
             fill(level, dimension.spawnPos.offset(-16, 0, -16), dimension.spawnPos.offset(16, 16, 16), Blocks.AIR.defaultBlockState());
