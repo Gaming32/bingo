@@ -14,3 +14,4 @@ accessible field net/minecraft/client/renderer/blockentity/BlockEntityRenderDisp
 # client gametest (TODO: maybe split this out)
 accessible class net/minecraft/client/gui/screens/inventory/MerchantScreen$TradeOfferButton
 accessible field net/minecraft/world/entity/projectile/FishingHook nibble I
+accessible field net/minecraft/world/item/ItemCooldowns cooldowns Ljava/util/Map;
